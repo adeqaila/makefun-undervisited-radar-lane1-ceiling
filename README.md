@@ -7,7 +7,8 @@ Team artifact repo (Venis Agency). NOT a submit repo — never submit from here.
 `main.py` — 9,789 B, sha256
 `bb99e34d38fe67486ca92728ed6ef01dc23b60a10aa6186a7ac1a609f32c2439`,
 stdlib only. Logistic per-track NEW/MATURE + 75% percentile rank-sum v23;
-dead-week gate + spike drop + list lengths 6/6/10 (same as v23).
+dead-week gate + spike drop + list lengths 6/6/10 (note: v23 uses 6/8/10 —
+B1 shortens normal lists 8→6; corrected 6 Dec 10:44 WIB, see REPORT.md §9).
 
 Verified by Hana with the official checker via `lane2/harness.py`
 (independent of the grinder's numbers):

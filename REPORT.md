@@ -252,3 +252,33 @@ deterministik 13/13, wall maks 66,0 ms.
 - Repo artefak: https://github.com/adeqaila/makefun-undervisited-radar-lane1-ceiling
   (main.py sha256
   `bb99e34d38fe67486ca92728ed6ef01dc23b60a10aa6186a7ac1a609f32c2439`).
+
+## 9. Adendum — koreksi panjang list B1 + paket reproduksi LOSO (6 Des 10:44 WIB, dari audit AUDIT84.md)
+
+- **Koreksi dokumentasi (temuan audit §13.4, diverifikasi parent):**
+  `main.py` B1 memakai `K_QUIET=6, K_NORMAL=6, K_VIRAL=10` (6/6/10),
+  sedangkan referensi v23 terverifikasi memakai `K_QUIET=6, K_NORMAL=8`
+  (`v23_ref.py` K_NORMAL=8) — jadi B1 MEMPERPENDEK list normal 8→6
+  relatif terhadap v23. Label "6/6/10 (same as v23)" di README.md dan
+  di header `main.py`/`best_b1_a025.py` TIDAK AKURAT. `main.py` sendiri
+  TIDAK diubah (sha256 `bb99e34d…` tetap; verdict re-validasi Yuko 6037
+  tidak terpengaruh) — koreksi hanya di dokumentasi (README.md baris 10).
+  Catatan: §2 baris 65 ("panjang 6/6/10") adalah tentang reproduksi
+  C4 — spesifikasi C4 (6029) memang memakai 6/6/10 — bukan klaim B1.
+- **Paket reproduksi LOSO B1 (untuk re-run penguji, Yuko 6067/6074):**
+  `loo9_shared.py` sudah di repo (commit 19727ed), ditambah empat modul
+  yang diimpornya — `core.py`, `logit.py`, `learned2.py`,
+  `final_push.py` — agar LOSO 60 dapat di-re-run dari repo ini.
+  Tabel LOO per kasus (9 lipatan, protokol ketat): p01 0,1303 · p02 0 ·
+  p03 0,4329 · p04 0,1513 · p05 0,4539 · p06 0,3933 · p07 0,6023 ·
+  p08 0,6809 · p09 0,6773 → Q/N/V/none 8/6/36/10 = **60** (12 lipatan:
+  mean9 0,4008, mean12 0,5506, poin 62). Status tetap PROVISIONAL
+  sampai penguji re-run protokol ketat sendiri. Kit diharapkan di
+  `<parent>/kit-fresh` (lihat `core.py`).
+- **Audit 84:** laporan lengkap di `audit84/AUDIT84.md` (756 baris).
+  Ringkas: artefak 84 terverifikasi identitas + aritmetika (84 = 24+14+36+10);
+  FIT mean12 0,7285; PARTIAL LOSO 82–84 (A tidak bisa di-refit, artefak
+  inferensi saja); rentang jujur keluarga 72–84; cap quiet n=2 DITUTUP
+  sebagai aturan (realized 88, expected −0,45, nested 78); drift 12/12
+  terverifikasi (referensi saja); B1 LOSO 60 terverifikasi ulang oleh
+  audit (PROVISIONAL sebagai angka gerbang). Tidak ada kandidat 85+.
