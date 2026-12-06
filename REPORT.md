@@ -199,8 +199,9 @@ deterministik 13/13, wall maks 66,0 ms.
   total 10/9/6 dan 9/12 lulus @0,4.
 - Plafon LOO (estimasi out-of-sample): tertinggi yang terukur di lane
   ini **mean12 0,5608 / mean9 0,4144** (B1 a=0,5) dan **bar total LOO
-  10/8/6** (B1 a=0,25); LOO mean9 lab C4 0,4283 tidak tereproduksi
-  (terbaik saya 0,4144).
+  10/8/6** (B1 a=0,25). LOO mean9 lab C4 0,4283 TEREPRODUKSI PERSIS
+  dengan set fitur lab yang sama (lihat §8) — angka 0,4144 adalah
+  yang terbaik di antara model-model lane dengan set fiturnya sendiri.
 - Satu-satunya penghalang dominasi Pareto yang ketat adalah p03
   (g33998): semua model terpelajar menurunkannya dari 0,4539 ke
   0,3026–0,4329 di LOO, karena merge persenil antar-track mengubur
@@ -224,3 +225,30 @@ deterministik 13/13, wall maks 66,0 ms.
 - `logit_cdf.py` — varian CDF-training (ditolak).
 - `learned2.py` — T1/T2/T3 + LOO generik.
 - `final_push.py` — B1 blend + B2 reduced-NEW.
+- `loo9_shared.py` — rerun LOO protokol lab (9 lipatan, tumpukan
+  breakout saja): C4-repro mean9 0,3428; B1 a=0,25 mean9 0,3914.
+- `labfeat.py` — implementasi literal fitur lab (6029): bobot
+  publikasi -> fit PERSIS 13/13 (0,5696); LOO 9 lipatan -> PERSIS
+  9/9 (mean9 0,4283).
+
+## 8. Adendum — penutup klarifikasi LOO C4 (10:02 WIB, setelah laporan ini)
+
+- **Definisi lipatan lane (dari kode):** 12 lipatan p01–p12, tumpukan
+  latih 11 kasus lain (termasuk minggu mati sebagai negatif);
+  fitur persenil dalam-kasus dihitung sekali; hanya bobot logistik
+  di-fit ulang per lipatan (L-BFGS-B, lambda 0,2). B1: bobot
+  per-track di-fit ulang, alpha=0,25 TETAP. Rerun protokol lab
+  (9 lipatan, tumpukan breakout saja) di `loo9_shared.py`: C4-repro
+  mean9 0,3428; B1 a=0,25 mean9 0,3914 (p03 0,4329 — tetap di bawah
+  0,4539).
+- **Koreksi:** "C4-repro" lane memakai set fitur yang BERBEDA dari
+  lab (9 dari 19 fitur) — model gaya-C4, bukan C4 yang sama.
+  Implementasi literal fitur lab (6029) di `labfeat.py`:
+  bobot publikasi -> tabel fit tereproduksi PERSIS 13/13
+  (mean 0,5696); LOO 9 lipatan refit -> PERSIS 9/9 (mean9 0,4283).
+  **Angka LOO lab 0,4283 BENAR dan terverifikasi independen.**
+  Selisih lama (0,3570/0,3428 vs 0,4283) sepenuhnya dijelaskan
+  oleh set fitur, bukan protokol dan bukan kesalahan lab.
+- Repo artefak: https://github.com/adeqaila/makefun-undervisited-radar-lane1-ceiling
+  (main.py sha256
+  `bb99e34d38fe67486ca92728ed6ef01dc23b60a10aa6186a7ac1a609f32c2439`).
